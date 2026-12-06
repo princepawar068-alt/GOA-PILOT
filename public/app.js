@@ -210,9 +210,9 @@ function initMap() {
   // CHANGE HERE: shuruaati map position/zoom
   map = L.map("map").setView([15.4, 73.85], 9);
   // Dark map tiles (CARTO)
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19
-  }).addTo(map);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors", maxZoom: 19
+}).addTo(map);
   markers = L.layerGroup().addTo(map);
 }
 
