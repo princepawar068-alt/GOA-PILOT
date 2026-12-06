@@ -1,0 +1,214 @@
+/* =====================================================================
+   GoaPilot: dark futuristic theme
+   Sabse pehle neeche ke RANG badlo, poora look badal jaayega.
+   ===================================================================== */
+
+/* ---------- 1. RANG AUR FONTS ---------- */
+:root {
+  --bg:      #060912;                    /* sabse peeche ka rang (raat ka samundar) */
+  --panel:   rgba(14, 21, 42, .66);      /* glass cards */
+  --line:    rgba(120, 150, 255, .16);   /* patli borders */
+  --text:    #e6ecff;
+  --muted:   #8a97b8;
+  --cyan:    #3de0f5;                    /* main accent: buttons, time, glow */
+  --violet:  #8f7bff;                    /* doosra accent: gradient aur baarish */
+  --good:    #4ade80;
+  --bad:     #ff6b81;
+  --font-head: "Sora", system-ui, sans-serif;      /* CHANGE HERE: heading font */
+  --font-body: "Manrope", system-ui, sans-serif;   /* CHANGE HERE: body font */
+  --nav-h: 64px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;           /* page scroll hum har page ke andar karate hain */
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); line-height: 1.55;
+}
+[hidden] { display: none !important; }
+
+/* Keyboard se tab karne par dikhne wala focus ring */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- 2. BACKGROUND (glow + grid) ---------- */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(143,123,255,.22), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(61,224,245,.14), transparent 60%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    var(--bg);
+}
+
+/* ---------- 3. NAVBAR ---------- */
+.nav {
+  height: var(--nav-h); display: flex; align-items: center; gap: 24px; padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 9, 18, .72); backdrop-filter: blur(14px);
+  position: relative; z-index: 20;
+}
+.brand { font-family: var(--font-head); font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--cyan); text-shadow: 0 0 18px rgba(61,224,245,.7); }
+.links { display: flex; gap: 6px; margin-left: 12px; flex: 1; }
+.links a { color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 99px; font-size: 14px; font-weight: 500; transition: color .2s, background .2s; }
+.links a:hover { color: var(--text); }
+.links a.active { color: var(--text); background: rgba(61,224,245,.12); box-shadow: inset 0 0 0 1px rgba(61,224,245,.35); }
+.auth-area { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+
+/* ---------- 4. PAGE SLIDING ----------
+   .stage ke andar saare pages ek ke upar rakhe hain.
+   active page beech me, pehle wale left me, baad wale right me khade rehte hain. */
+.stage { position: relative; height: calc(100vh - var(--nav-h)); overflow: hidden; }
+.page {
+  position: absolute; inset: 0; overflow-y: auto; padding: 28px 24px 48px;
+  transition: transform .6s cubic-bezier(.7, 0, .2, 1), opacity .4s ease, visibility 0s .6s;
+  visibility: hidden; opacity: 0; transform: translateX(100%);
+}
+.page.before { transform: translateX(-100%); }                 /* active page se pehle wale */
+.page.after  { transform: translateX(100%); }                  /* active page ke baad wale */
+.page.active { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.page.leaving { visibility: visible; }                          /* slide hote waqt dikhta rahe */
+
+/* ---------- 5. BUTTONS AUR INPUTS ---------- */
+.btn {
+  display: inline-block; border: 0; border-radius: 12px; padding: 12px 22px; cursor: pointer;
+  font: 600 15px var(--font-body); color: #04101a; text-decoration: none; text-align: center;
+  background: linear-gradient(120deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 24px rgba(61,224,245,.28); transition: transform .15s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 34px rgba(61,224,245,.45); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--cyan); }
+.btn.small { padding: 7px 14px; font-size: 13px; }
+.btn.full { width: 100%; margin-top: 8px; }
+
+.field { display: block; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+input:not([type="checkbox"]), textarea {
+  width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 10px; font: 15px var(--font-body);
+  color: var(--text); background: rgba(4, 7, 16, .7); border: 1px solid var(--line);
+}
+input:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(61,224,245,.15); outline: none; }
+textarea { min-height: 92px; resize: vertical; margin-top: 0; }
+
+/* ---------- 6. PANELS (glass cards) ---------- */
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px; margin-bottom: 16px; backdrop-filter: blur(10px);
+}
+.panel h3 { margin: 0 0 6px; font: 600 16px var(--font-head); }
+.panel p { margin: 0; color: var(--muted); font-size: 14px; }
+.row { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.empty { color: var(--muted); font-size: 14px; }
+.status { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+
+/* Toggle switch (rain) */
+.switch { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; color: var(--text); }
+.switch input { position: absolute; opacity: 0; }
+.knob { width: 42px; height: 24px; border-radius: 99px; background: rgba(120,150,255,.2); position: relative; transition: background .25s; flex-shrink: 0; }
+.knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s; }
+.switch input:checked + .knob { background: var(--violet); box-shadow: 0 0 16px rgba(143,123,255,.7); }
+.switch input:checked + .knob::after { transform: translateX(18px); }
+.switch input:focus-visible + .knob { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- 7. HOME PAGE ---------- */
+.hero { max-width: 1080px; margin: 0 auto; min-height: 62vh; display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.hero h1 { font: 700 clamp(30px, 4.6vw, 52px)/1.1 var(--font-head); margin: 0 0 18px; letter-spacing: -.02em; max-width: 14em; }
+.hero p { color: var(--muted); font-size: 17px; max-width: 34em; margin: 0 0 26px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.route { width: 100%; max-width: 420px; justify-self: center; color: var(--muted); }
+.route-line { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.4s .5s ease-out forwards; filter: drop-shadow(0 0 8px rgba(61,224,245,.7)); }
+.route-nodes circle { fill: var(--bg); stroke: var(--cyan); stroke-width: 3; filter: drop-shadow(0 0 6px var(--cyan)); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.features { max-width: 1080px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.features .panel { margin: 0; }
+
+/* ---------- 8. LOGIN PAGE ---------- */
+.center-wrap { min-height: 70vh; display: grid; place-items: center; }
+.auth-card { width: 100%; max-width: 400px; margin: 0; }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(4,7,16,.7); margin-bottom: 16px; }
+.tab { flex: 1; border: 0; padding: 9px; border-radius: 9px; background: transparent; color: var(--muted); font: 600 14px var(--font-body); cursor: pointer; }
+.tab.active { background: rgba(61,224,245,.14); color: var(--text); }
+.notice { color: var(--cyan) !important; margin-bottom: 12px !important; min-height: 0; }
+.error { color: var(--bad) !important; margin-top: 10px !important; min-height: 20px; }
+
+/* ---------- 9. PLANNER PAGE ---------- */
+.planner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 20px; }
+#map { height: min(620px, calc(100vh - var(--nav-h) - 80px)); border-radius: 16px; border: 1px solid var(--line); position: sticky; top: 0; background: #0a0f1e; }
+.leaflet-container { font-family: var(--font-body); }
+
+.day { margin: 16px 0 6px; }
+.day h3 { margin: 0; font: 600 16px var(--font-head); }
+.weather { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+.weather.rain { color: #aab6ff; text-shadow: 0 0 14px rgba(143,123,255,.7); }
+.stop { display: flex; gap: 12px; padding: 10px 0 10px 14px; border-left: 2px solid rgba(61,224,245,.35); margin-left: 4px; }
+.stop .time { width: 46px; font-weight: 600; color: var(--cyan); flex-shrink: 0; }
+.stop .name { font-weight: 600; }
+.stop .meta { font-size: 12px; color: var(--muted); }
+.stop .note { font-size: 13px; color: #b9c4e2; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); margin-left: 8px; color: var(--muted); }
+.badge.warn { color: #aab6ff; border-color: var(--violet); }
+
+.budget { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; }
+.budget .total { font-weight: 700; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.ok { color: var(--good); } .over { color: var(--bad); }
+
+/* ---------- 10. MY TRIPS PAGE ---------- */
+.trips-wrap { max-width: 1080px; margin: 0 auto; }
+.trips-wrap h2 { font: 700 28px var(--font-head); margin: 0 0 18px; }
+.trip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.trip-grid .panel { margin: 0; }
+.trip-grid .panel h3 { margin-bottom: 4px; }
+.trip-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+/* ---------- 11. TOAST (chhota message) ---------- */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 12px; background: rgba(14,21,42,.95); border: 1px solid var(--cyan); font-size: 14px; z-index: 50; }
+
+/* ---------- 12. PHONE ---------- */
+@media (max-width: 900px) {
+  .hero, .planner, .features { grid-template-columns: 1fr; }
+  .links a { padding: 8px 10px; }
+  .nav { gap: 10px; padding: 0 14px; }
+  #map { position: static; height: 360px; }
+}
+
+/* Jinhe animation pasand nahi (accessibility): slide aur draw band */
+@media (prefers-reduced-motion: reduce) {
+  .page, .route-line { transition: none; animation: none; stroke-dashoffset: 0; }
+}
+
+/* =====================================================================
+   NAYE PAGES KE STYLES (login OTP, dashboard, settings)
+   ===================================================================== */
+.wrap { max-width: 1080px; margin: 0 auto; }
+.wrap.narrow { max-width: 560px; }
+.wrap h2 { font: 700 28px var(--font-head); margin: 0 0 18px; }
+.section-title { font: 600 16px var(--font-head); margin: 26px 0 10px; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.auth-card h2 { font: 700 22px var(--font-head); margin: 0 0 6px; }
+.row.between { justify-content: space-between; }
+.link { background: none; border: 0; color: var(--cyan); font: 500 13px var(--font-body); cursor: pointer; padding: 4px 0; }
+.link:hover { text-decoration: underline; }
+
+/* OTP input: bade, door-door akshar */
+.otp-input { font: 600 26px var(--font-head); letter-spacing: .5em; text-align: center; }
+
+/* Demo mode banner (OTP yahan dikhta hai) */
+.demo-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-bottom: 14px; border-radius: 12px; border: 1px dashed var(--violet); background: rgba(143,123,255,.1); font-size: 13px; }
+.demo-code b { font: 700 16px var(--font-head); letter-spacing: .15em; color: var(--cyan); }
+
+/* Dashboard */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat-grid .panel { margin: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.stat { font: 700 38px var(--font-head); line-height: 1; color: var(--cyan); text-shadow: 0 0 22px rgba(61,224,245,.5); }
+.stat.small { font-size: 18px; color: var(--text); text-shadow: none; }
+@media (max-width: 900px) { .stat-grid { grid-template-columns: 1fr; } }
+
+/* Nav me user ka naam */
+.who { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 99px; }
+.who:hover { background: rgba(61,224,245,.12); }
+.meta { font-size: 12px; color: var(--muted); }

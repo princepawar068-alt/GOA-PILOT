@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoaPilot</title>
+
+  <!-- Fonts: Sora (headings) + Manrope (text). CHANGE HERE: font badalna ho to style.css ke :root me bhi badlo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet map library -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Peeche ka glow + grid (sirf decoration) -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <!-- ============ TOP NAVIGATION ============
+       data-link="route" wale links par click karne se page slide hota hai (app.js ka router) -->
+  <nav class="nav">
+    <a class="brand" href="#/home">Goa<span>Pilot</span></a>
+    <div class="links">
+      <a href="#/home" data-link="home">Home</a>
+      <a href="#/dashboard" data-link="dashboard">Dashboard</a>
+      <a href="#/plan" data-link="plan">Plan</a>
+      <a href="#/trips" data-link="trips">My trips</a>
+    </div>
+    <!-- app.js yahan "Log in" button ya user ka naam + Log out daalta hai -->
+    <div class="auth-area" id="authArea"></div>
+  </nav>
+
+  <!-- ============ PAGES ============
+       Page order yahi slide direction decide karta hai (app.js ke ROUTES ka order same rakho):
+       home -> login -> dashboard -> plan -> trips -> settings -->
+  <main class="stage" id="stage">
+
+    <!-- ---------- PAGE 1: HOME ---------- -->
+    <section class="page" data-route="home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Your Goa trip, re-planned every time the sky changes.</h1>
+          <p>Tell GoaPilot how many days and what you can spend. It builds the plan, checks the weather, and rebuilds it when rain rolls in.</p>
+          <div class="cta-row">
+            <a class="btn" href="#/plan">Plan my trip</a>
+            <a class="btn ghost" href="#/login">Log in with phone</a>
+          </div>
+        </div>
+
+        <!-- Hero visual: Goa coast ka glowing route (ek baar draw hota hai, style.css me @keyframes draw) -->
+        <svg class="route" viewBox="0 0 420 460" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3de0f5"/><stop offset="1" stop-color="#8f7bff"/>
+            </linearGradient>
+          </defs>
+          <path class="route-line" d="M300 40 C250 90 330 130 270 190 C210 250 300 280 230 340 C190 380 210 410 170 440"
+                fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+          <g class="route-nodes">
+            <circle cx="300" cy="40" r="7"/><circle cx="270" cy="190" r="7"/>
+            <circle cx="230" cy="340" r="7"/><circle cx="170" cy="440" r="7"/>
+          </g>
+          <g fill="currentColor" font-size="13">
+            <text x="150" y="44" text-anchor="end">Arambol</text>
+            <text x="248" y="194" text-anchor="end">Panaji</text>
+            <text x="208" y="344" text-anchor="end">Colva</text>
+            <text x="150" y="444" text-anchor="end">Palolem</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="features">
+        <div class="panel"><h3>Plans in one sentence</h3><p>"3 days, 4 friends, ₹6000 each, beaches and nightlife." That is the whole form.</p></div>
+        <div class="panel"><h3>Re-plans when it rains</h3><p>Flip the rain switch and outdoor stops are swapped for indoor and heritage spots.</p></div>
+        <div class="panel"><h3>Lives in WhatsApp too</h3><p>Log in with your number and your trips follow you to the WhatsApp bot.</p></div>
+      </div>
+    </section>
+
+    <!-- ---------- PAGE 2: LOGIN (phone number + OTP) ---------- -->
+    <section class="page" data-route="login">
+      <div class="center-wrap">
+        <div class="panel auth-card">
+
+          <!-- STEP 1: number daalo -->
+          <div id="stepPhone">
+            <h2>Log in with your phone</h2>
+            <p class="sub">We send a 6-digit code to your number. New here? Your account is created automatically.</p>
+            <p class="notice" id="authNotice"></p>
+            <label class="field">Phone number
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210">
+            </label>
+            <button class="btn full" id="sendOtp" type="button">Send code</button>
+          </div>
+
+          <!-- STEP 2: OTP daalo -->
+          <div id="stepOtp" hidden>
+            <h2>Enter the code</h2>
+            <p class="sub" id="otpSub"></p>
+
+            <!-- Demo mode banner: OTP yahin dikhta hai (real WhatsApp ke baad ye hat jaayega) -->
+            <div class="demo-code" id="demoBox" hidden>
+              <span>Demo mode. Your code is <b id="demoCode"></b></span>
+              <button class="btn ghost small" id="fillCode" type="button">Fill it</button>
+            </div>
+
+            <label class="field" id="nameField" hidden>Your name
+              <input id="authName" autocomplete="name" placeholder="Rohan">
+            </label>
+            <label class="field">6-digit code
+              <input id="otp" class="otp-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+            </label>
+            <button class="btn full" id="verifyOtp" type="button">Verify and continue</button>
+            <div class="row between">
+              <button class="link" id="changeNumber" type="button">Change number</button>
+              <button class="link" id="resendOtp" type="button">Send a new code</button>
+            </div>
+          </div>
+
+          <p class="error" id="authError" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PAGE 3: DASHBOARD ---------- -->
+    <section class="page" data-route="dashboard">
+      <div class="wrap">
+        <h2 id="dashHello">Welcome</h2>
+        <div class="stat-grid">
+          <div class="panel"><p>Saved trips</p><div class="stat" id="statTrips">0</div></div>
+          <div class="panel"><p>WhatsApp</p><div class="stat small" id="statWa">Not connected</div>
+            <a class="btn ghost small" href="#/settings">Manage</a></div>
+          <div class="panel"><p>Next step</p><div class="stat small">Plan a new trip</div>
+            <a class="btn small" href="#/plan">Start planning</a></div>
+        </div>
+        <h3 class="section-title">Latest trip</h3>
+        <div id="dashLatest" class="panel empty">No saved trips yet. Plan one and press Save trip.</div>
+      </div>
+    </section>
+
+    <!-- ---------- PAGE 4: PLANNER ---------- -->
+    <section class="page" data-route="plan">
+      <div class="planner">
+        <div class="col">
+          <div class="panel">
+            <!-- CHANGE HERE: default prompt text -->
+            <textarea id="prompt" aria-label="Describe your trip">3 din, 4 dost, ₹6000 per person budget, beaches aur nightlife, thoda heritage.</textarea>
+            <div class="row">
+              <button class="btn" id="go" type="button">Plan my trip</button>
+              <label class="switch"><input type="checkbox" id="rain"><span class="knob"></span>Simulate rain tomorrow</label>
+            </div>
+            <div id="status" class="status" role="status"></div>
+          </div>
+          <div class="panel">
+            <div id="summary" class="empty">Your plan will appear here.</div>
+            <div id="days"></div>
+          </div>
+          <div class="panel">
+            <div id="budget" class="empty">Budget will appear here.</div>
+            <div class="row"><button class="btn ghost" id="save" type="button" disabled>Save trip</button></div>
+          </div>
+        </div>
+        <div class="col"><div id="map" aria-label="Map of planned stops"></div></div>
+      </div>
+    </section>
+
+    <!-- ---------- PAGE 5: MY TRIPS ---------- -->
+    <section class="page" data-route="trips">
+      <div class="wrap">
+        <h2>My trips</h2>
+        <div id="tripList" class="trip-grid"></div>
+      </div>
+    </section>
+
+    <!-- ---------- PAGE 6: SETTINGS ---------- -->
+    <section class="page" data-route="settings">
+      <div class="wrap narrow">
+        <h2>Settings</h2>
+        <div class="panel">
+          <h3>Profile</h3>
+          <label class="field">Name <input id="setName"></label>
+          <p id="setPhone" class="sub"></p>
+          <button class="btn small" id="saveName" type="button">Save name</button>
+        </div>
+        <div class="panel">
+          <h3>WhatsApp bot</h3>
+          <p class="sub" id="waText">Connect to get your trips and rain alerts on WhatsApp.</p>
+          <button class="btn" id="waBtn" type="button">Connect WhatsApp</button>
+        </div>
+        <div class="panel">
+          <h3>Session</h3>
+          <button class="btn ghost" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

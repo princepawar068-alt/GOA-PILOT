@@ -1,0 +1,16 @@
+[project]
+name = "goapilot"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "anthropic>=0.40.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+    "psycopg[binary]>=3.1",
+]
+
+# Vercel ko batata hai ki FastAPI "app" kahan hai (backend/main.py ke andar)
+[tool.vercel]
+entrypoint = "backend.main:app"

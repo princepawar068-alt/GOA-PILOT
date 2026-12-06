@@ -1,0 +1,41 @@
+id,name,area,region,category,tags,setting,cost_inr_per_person,duration_hrs,best_time,monsoon_friendly,lat,lng,notes
+1,Baga Beach,Baga,North,beach,party;water-sports;nightlife,outdoor,0,3,evening,no,15.5553,73.7517,Very crowded in peak season; water sports closed in monsoon
+2,Calangute Beach,Calangute,North,beach,crowd;water-sports;shacks,outdoor,0,2,morning,no,15.5440,73.7550,Busiest beach; go early to avoid crowd
+3,Candolim Beach,Candolim,North,beach,relaxed;family;shacks,outdoor,0,2,evening,no,15.5180,73.7620,Calmer than Baga and Calangute
+4,Sinquerim Beach,Sinquerim,North,beach,quiet;dolphin-trips;near-fort,outdoor,0,2,morning,no,15.4970,73.7660,Dolphin trips start near here
+5,Anjuna Beach,Anjuna,North,beach,hippie;cafes;sunset,outdoor,0,3,evening,no,15.5736,73.7414,Cafes and rocky coast; popular for sunset
+6,Vagator Beach,Vagator,North,beach,scenic;sunset;cliffs,outdoor,0,3,evening,no,15.6000,73.7380,Red cliffs; near Chapora Fort
+7,Chapora Fort,Vagator,North,heritage,fort;view;photography,outdoor,0,1.5,sunset,partial,15.6068,73.7351,Famous viewpoint; slippery in rain
+8,Morjim Beach,Morjim,North,beach,quiet;turtle;relaxed,outdoor,0,2,morning,no,15.6330,73.7350,Quiet; Olive Ridley turtle nesting area
+9,Ashwem Beach,Ashwem,North,beach,quiet;premium;cafes,outdoor,0,2,evening,no,15.6500,73.7310,Cleaner and quieter; premium beach shacks
+10,Arambol Beach,Arambol,North,beach,hippie;sweet-water-lake;music,outdoor,0,3,evening,no,15.6870,73.7040,Far north; allow 1.5 to 2 hrs from Panaji
+11,Fort Aguada,Candolim,North,heritage,fort;lighthouse;view,outdoor,50,1.5,evening,partial,15.4925,73.7736,Small entry fee; approximate
+12,Saturday Night Market Arpora,Arpora,North,market,shopping;food;music;nightlife,outdoor,500,3,night,no,15.5590,73.7670,Seasonal; runs in the dry season; check dates
+13,Tito's Lane,Baga,North,nightlife,clubs;party,indoor,1500,4,night,yes,15.5530,73.7515,Entry and drinks cost varies; approximate
+14,Water Sports Package,Calangute,North,activity,jet-ski;parasailing;banana-ride,outdoor,1500,2,morning,no,15.5440,73.7550,Closed June to September; price approximate
+15,Dolphin Spotting Trip,Sinquerim,North,activity,boat;dolphins,outdoor,500,1.5,morning,no,15.4970,73.7660,Boat trip; seasonal; price approximate
+16,Fontainhas Latin Quarter,Panaji,Central,heritage,colorful;photography;cafes;walk,outdoor,0,2,morning,yes,15.4960,73.8310,Portuguese era lanes; good rain fallback walk
+17,Basilica of Bom Jesus,Old Goa,Central,heritage,church;UNESCO;architecture,indoor,0,1.5,morning,yes,15.5009,73.9116,Dress modestly; closed to tourists during mass
+18,Se Cathedral,Old Goa,Central,heritage,church;architecture,indoor,0,1,morning,yes,15.5030,73.9110,Next to Bom Jesus; combine both
+19,Miramar Beach,Panaji,Central,beach,city-beach;sunset;street-food,outdoor,0,1.5,evening,partial,15.4830,73.8070,Near Panaji; easy evening spot
+20,Dona Paula Viewpoint,Dona Paula,Central,viewpoint,sunset;sea-view,outdoor,0,1,sunset,partial,15.4520,73.8070,Quick stop; not crowded early evening
+21,Reis Magos Fort,Verem,Central,heritage,fort;view;art,outdoor,50,1.5,morning,partial,15.5013,73.8139,Restored fort across the river; entry fee approximate
+22,Mandovi River Sunset Cruise,Panaji,Central,activity,cruise;music;sunset,outdoor,500,1.5,evening,no,15.4990,73.8260,Cultural show on board; price approximate
+23,Casino Cruise (Mandovi),Panaji,Central,nightlife,casino;cruise,indoor,2500,3,night,yes,15.4990,73.8260,Packages vary widely; price approximate
+24,Mapusa Friday Market,Mapusa,North,market,local;spices;souvenirs,outdoor,300,2,morning,yes,15.5930,73.8070,Main market day is Friday; budget souvenirs
+25,Salim Ali Bird Sanctuary,Chorao Island,Central,nature,birds;mangrove;boat,outdoor,200,2,morning,no,15.5150,73.9150,Best early morning; boat ride; approximate
+26,Spice Plantation Tour (Ponda),Ponda,Central,experience,spices;lunch;elephant,outdoor,600,3,morning,yes,15.4020,74.0120,Includes lunch usually; price approximate
+27,Shri Mangueshi Temple,Ponda,Central,heritage,temple;architecture,indoor,0,1,morning,yes,15.4470,73.9740,Dress modestly
+28,Dudhsagar Waterfalls,Mollem,Central,nature,waterfall;jeep;adventure,outdoor,800,6,morning,no,15.3144,74.3143,Jeep safari; often closed in heavy monsoon; far from coast
+29,Goa Chitra Museum,Benaulim,South,museum,culture;ethnography,indoor,300,1.5,afternoon,yes,15.2640,73.9330,Good rain fallback; ticket approximate
+30,Naval Aviation Museum,Bogmalo,South,museum,aircraft;indoor,indoor,100,1.5,afternoon,yes,15.3770,73.8310,Good rain fallback; ticket approximate
+31,Bogmalo Beach,Bogmalo,South,beach,quiet;airport-near,outdoor,0,2,evening,no,15.3690,73.8300,Close to airport; calm
+32,Colva Beach,Colva,South,beach,family;long-beach,outdoor,0,2,evening,no,15.2780,73.9220,Long stretch; popular with domestic tourists
+33,Benaulim Beach,Benaulim,South,beach,quiet;relaxed,outdoor,0,2,evening,no,15.2530,73.9200,Calmer than Colva
+34,Margao Market,Margao,South,market,local;food;shopping,indoor,300,1.5,morning,yes,15.2730,73.9580,Covered market; good rain fallback
+35,Cabo de Rama Fort,Canacona,South,heritage,fort;cliffs;view,outdoor,0,1.5,sunset,partial,15.0890,73.9230,Less crowded; scenic coast
+36,Agonda Beach,Agonda,South,beach,quiet;relaxed;yoga,outdoor,0,3,evening,no,15.0436,73.9860,Peaceful; far south; allow 2 hrs from Panaji
+37,Palolem Beach,Palolem,South,beach,kayaking;silent-disco;cafes,outdoor,0,3,evening,no,15.0100,74.0230,Far south; popular with backpackers
+38,Palolem Kayaking,Palolem,South,activity,kayak;nature,outdoor,600,2,morning,no,15.0100,74.0230,Seasonal; price approximate
+39,Cotigao Wildlife Sanctuary,Canacona,South,nature,forest;wildlife;trek,outdoor,200,3,morning,partial,15.0980,74.1900,Remote; check timings; ticket approximate
+40,Grande Island Scuba Trip,Vasco,South,activity,scuba;snorkel;boat,outdoor,2500,5,morning,no,15.3920,73.8000,Seasonal; price approximate
